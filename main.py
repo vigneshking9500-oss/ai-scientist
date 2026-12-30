@@ -4,6 +4,7 @@ from modules.system_info import show_system_info
 from modules.notes import add_note, show_notes
 from modules.calculator import calculate
 from modules.todo import add_todo, view_todos, delete_todo
+from modules.password import generate_password
 logger = get_logger(__name__)
 
 def show_banner():
@@ -20,6 +21,7 @@ def show_menu():
     print("5. Add Todo")
     print("6. View Todos")
     print("7. Delete Todo")
+    print("8. Password Generator")
     print("0. Exit")
 
 def main():
@@ -44,6 +46,8 @@ def main():
             view_todos()
         elif choice == "7":
             delete_todo()
+        elif choice == "8":
+            generate_password()    
         elif choice == "0":
             logger.info("AI Scientist closed")
             print("Bye Bro!")

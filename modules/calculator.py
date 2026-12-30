@@ -2,14 +2,9 @@ from core.logger import get_logger
 
 logger = get_logger(__name__)
 
-def calculate():
-    print("\n--- CALCULATOR ---")
-    print("Example: 10 + 5")
-
-    expr = input("Calculation podu: ").strip()
-
+def calculate_expr(expr):
     try:
-        parts = expr.split()
+        parts = expr.replace("calculate", "").strip().split()
         a = float(parts[0])
         op = parts[1]
         b = float(parts[2])
@@ -22,19 +17,22 @@ def calculate():
             result = a * b
         elif op == "/":
             if b == 0:
-                print("0-aala divide panna mudiyaadhu Bro")
-                return
+                return "0-aala divide panna mudiyaadhu Bro"
             result = a / b
         else:
-            print("Wrong operator, + - * / mattum podu")
-            return
+            return "Wrong operator, + - * / mattum podu"
 
         logger.info(f"Calculated: {expr} = {result}")
-        print(f"Answer: {result}")
+        return f"Answer: {result:g}"
 
     except (IndexError, ValueError):
-        print("Wrong format Bro, example: 10 + 5")
+        return "Wrong format Bro, example: 10 + 5"
+
+def calculate():
+    print("\n--- CALCULATOR ---")
+    expr = input("Calculation podu: ").strip()
+    print(calculate_expr(expr))
 
 if __name__ == "__main__":
-    calculate()
+    print(calculate_expr("10 + 5"))
     print("CALCULATOR OK")

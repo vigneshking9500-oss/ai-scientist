@@ -5,21 +5,22 @@ from core.logger import get_logger
 logger = get_logger(__name__)
 
 def get_system_info():
-    info = {
+    return {
         "OS": platform.system(),
         "OS Version": platform.version(),
         "Machine": platform.machine(),
         "Processor": platform.processor(),
         "Python": sys.version.split()[0],
     }
-    return info
+
+def get_system_info_text():
+    logger.info("System Info opened")
+    return "\n".join(f"{key}: {value}" for key, value in get_system_info().items())
 
 def show_system_info():
-    logger.info("System Info opened")
     print("\n--- SYSTEM INFO ---")
-    for key, value in get_system_info().items():
-        print(f"{key}: {value}")
+    print(get_system_info_text())
 
 if __name__ == "__main__":
-    show_system_info()
+    print(get_system_info_text())
     print("SYSTEM INFO OK")
